@@ -41,7 +41,8 @@ function countWords(text: string) {
 function getLineDurationMs(text: string, wordsPerMinute: number) {
   const wordCount = Math.max(countWords(text), 1)
   const wordsPerSecond = Math.max(wordsPerMinute, 60) / 60
-  return Math.max((wordCount / wordsPerSecond) * 1000, 900)
+  const weightedWordCount = Math.pow(wordCount, 0.72)
+  return Math.max((weightedWordCount / wordsPerSecond) * 1550, 1400)
 }
 
 function formatDuration(ms: number) {
@@ -100,6 +101,17 @@ function App() {
     const startTime = performance.now()
 
     let frameId = 0
+    const timeoutId = window.setTimeout(() => {
+      resetLineProgress()
+      setState((current) => {
+        const nextIndex = Math.min(current.currentLine + 1, parsedLines.length - 1)
+        return {
+          ...current,
+          currentLine: nextIndex,
+          isPlaying: nextIndex < parsedLines.length - 1,
+        }
+      })
+    }, remainingDuration)
 
     const tick = (now: number) => {
       const elapsed = now - startTime
@@ -107,27 +119,18 @@ function App() {
       lineProgressRef.current = nextProgress
       setLineProgress(nextProgress)
 
-      if (elapsed >= remainingDuration) {
-        lineProgressRef.current = 0
-        setLineProgress(0)
-        setState((current) => {
-          const nextIndex = Math.min(current.currentLine + 1, parsedLines.length - 1)
-          return {
-            ...current,
-            currentLine: nextIndex,
-            isPlaying: nextIndex < parsedLines.length - 1,
-          }
-        })
-        return
+      if (nextProgress < 1) {
+        frameId = window.requestAnimationFrame(tick)
       }
-
-      frameId = window.requestAnimationFrame(tick)
     }
 
     frameId = window.requestAnimationFrame(tick)
 
-    return () => window.cancelAnimationFrame(frameId)
-  }, [activeTab, currentLineDurationMs, parsedLines.length, playbackActive])
+    return () => {
+      window.clearTimeout(timeoutId)
+      window.cancelAnimationFrame(frameId)
+    }
+  }, [activeTab, clampedIndex, currentLineDurationMs, parsedLines.length, playbackActive])
 
   useEffect(() => {
     if (activeTab !== 'teleprompter') {

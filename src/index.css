@@ -1,0 +1,302 @@
+:root {
+  color: #f4f4f5;
+  background: #09090b;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #09090b;
+  color: #f4f4f5;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  background: #111114;
+  color: #fafafa;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+button:hover {
+  background: #202024;
+  border-color: #3f3f46;
+}
+
+button.primary {
+  background: #f4f4f5;
+  border-color: #f4f4f5;
+  color: #09090b;
+}
+
+button.primary:hover {
+  background: #e4e4e7;
+  border-color: #e4e4e7;
+}
+
+.app-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.75rem;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.teleprompter-toolbar span,
+.teleprompter-footer span,
+.panel-count {
+  color: #a1a1aa;
+}
+
+.tab-row {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #18181b;
+  border-radius: 12px;
+  background: #0b0b0d;
+}
+
+.tab-button {
+  min-width: 120px;
+  background: transparent;
+  border-color: transparent;
+  padding-inline: 1.25rem;
+}
+
+.tab-button.active {
+  background: #141417;
+  border-color: #202024;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.5rem;
+}
+
+.panel {
+  background: #0b0b0d;
+  border: 1px solid #18181b;
+  border-radius: 14px;
+  padding: 0.85rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.script-input {
+  width: 100%;
+  min-height: 460px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1px solid #18181b;
+  background: #09090b;
+  color: #fafafa;
+  padding: 1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.editor-options,
+.teleprompter-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+
+.editor-options label,
+.teleprompter-footer label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #e4e4e7;
+}
+
+.checkbox-row {
+  min-height: 42px;
+}
+
+.line-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  max-height: 660px;
+  overflow: auto;
+}
+
+.line-card {
+  width: 100%;
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  text-align: center;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.line-card.active {
+  border-color: #3f3f46;
+  background: #121215;
+}
+
+.line-number {
+  min-width: 2rem;
+  color: #71717a;
+}
+
+.teleprompter-panel {
+  position: relative;
+  min-height: 72vh;
+  padding: 0;
+  overflow: hidden;
+  background: #050506;
+}
+
+.teleprompter-panel.mirrored .teleprompter-stage {
+  transform: scaleX(-1);
+}
+
+.teleprompter-toolbar,
+.teleprompter-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 0.7rem 0.85rem;
+}
+
+.teleprompter-toolbar {
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #141417;
+}
+
+.teleprompter-footer {
+  bottom: 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.toolbar-actions button,
+.teleprompter-footer input,
+.editor-options input {
+  opacity: 0.82;
+}
+
+.teleprompter-stage {
+  min-height: calc(100vh - 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 10vw;
+  gap: 0.75rem;
+}
+
+.teleprompter-current {
+  width: 100%;
+  margin: 0;
+  line-height: 1.2;
+  color: #f8fafc;
+  text-wrap: balance;
+}
+
+.teleprompter-progress {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(248, 250, 252, 0.08);
+}
+
+.teleprompter-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: rgba(248, 250, 252, 0.78);
+}
+
+.teleprompter-next {
+  width: 100%;
+  margin: 0;
+  color: rgba(248, 250, 252, 0.14);
+  text-wrap: balance;
+}
+
+.teleprompter-empty {
+  color: #71717a;
+  font-size: 1rem;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    padding: 0.5rem;
+  }
+
+  .workspace-grid,
+  .panel-header,
+  .teleprompter-toolbar {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .workspace-grid {
+    gap: 1rem;
+  }
+
+  .script-input {
+    min-height: 320px;
+  }
+
+  .teleprompter-stage {
+    padding: 2rem 1.25rem;
+  }
+}
